@@ -405,9 +405,9 @@ def fatigue():
 def lit():
     S.chambre()
     chambre_light()
-    b = C.noe((0.82, 0.12, 1.36), 0, ("tendre", "curieux"), 9)
-    m = C.maman((1.78, -0.36, 1.36), 0, ("tendre", "surpris"), 8)
-    for ch, z in ((b, -0.06), (m, 0.08)):
+    b = C.noe((0.70, 0.12, 1.36), 0, ("tendre", "curieux"), 9)
+    m = C.maman((1.88, -0.36, 1.36), 0, ("tendre", "surpris"), 8)
+    for ch, z in ((b, -0.03), (m, 0.03)):
         ch["root"].rotation_euler = (math.radians(-90), 0, z)
         ch["arm_l"].rotation_euler.x = ch["arm_r"].rotation_euler.x = 0
     r = random.Random(8)
@@ -417,12 +417,12 @@ def lit():
         for j in range(6):
             S.B((0.41, 0.41, 0.95), (1.3 - 0.8 + i * 0.4, 0.95 - j * 0.4, 0.8), r.choice(cs), parent=q, bevel=0.09)
     fill((0.4, -1.5, 4.0), (1.3, 1.4, 1.3), 1.5, 70, "#FFDDB0")
-    cam = Cam((1.3, 0.45, 4.3), (1.3, 1.3, 1.2), (1.3, 0.75, 3.95), (1.3, 1.45, 1.2), 34)
+    cam = Cam((1.3, 0.45, 4.3), (1.3, 1.3, 1.2), (1.3, 0.75, 3.95), (1.3, 1.45, 1.2), 30)
 
     def up(t, k):
         q.scale = (1, 1, 1 + 0.012 * math.sin(t * 2.2))
-        m["head"].rotation_euler.z = 0.35 * ease(k)
-        b["head"].rotation_euler.z = -0.3 * ease(k)
+        m["head"].rotation_euler.z = 0.2 * ease(k)
+        b["head"].rotation_euler.z = -0.15 * ease(k)
         C.show_face(b["head"], "tendre", True)
         face(m, "tendre", t, 0.6, ("c15",))
         cam.at(t, ease(k))
