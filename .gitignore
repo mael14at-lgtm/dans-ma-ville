@@ -1,0 +1,5 @@
+# only the scene scripts are published
+audio/
+design/
+rendu/
+__pycache__/
