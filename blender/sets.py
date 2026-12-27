@@ -40,13 +40,14 @@ def lamp(loc, power, color="#FFB266", radius=0.12):
 def souvenir(loc, size=0.12, seed=0):
     """A memory leaving someone's head."""
     r = random.Random(seed)
-    return C.box("souvenir", (size,) * 3, loc, C.mat("memory_on", "#FF7A12", 0.3, 2.2), bevel=size * 0.16,
+    return C.box("souvenir", (size,) * 3, loc, C.mat("memory_on", "#FF6200", 0.3, 1.25), bevel=size * 0.16,
                  rot=[r.uniform(0, 1.5) for _ in range(3)])
 
 
 def room(w, h, y0, y1, wall, floor_a, floor_b, skirting):
     d, cy = y1 - y0, (y0 + y1) / 2
     n = 9
+    B((w, d, 0.1), (0, cy, -0.3), "#2A1B1A", bevel=0.005)
     for i in range(n):
         pw = w / n
         B((pw - 0.015, d, 0.2), (-w / 2 + pw * (i + 0.5), cy, -0.2), floor_a if i % 2 else floor_b, bevel=0.015, rough=0.6)
@@ -340,8 +341,8 @@ def rue():
     B((3.0, 0.1, 3.0), (0, 19.97, 9.6), "#1B2A52", bevel=0.1)
     for i in range(9):
         on = i in (0, 1, 2, 3, 4, 6)
-        B((0.76, 0.1, 0.76), ((i % 3 - 1) * 0.92, 19.9, 11.64 - (i // 3) * 0.92), "#FF7A12" if on else "#39446E", bevel=0.05, glow=2.5 if on else 0)
-    B((60, 0.2, 40), (0, 30, 0), "#27488F", bevel=0.01, glow=0.55)
+        B((0.76, 0.1, 0.76), ((i % 3 - 1) * 0.92, 19.9, 11.64 - (i // 3) * 0.92), "#FF6A08" if on else "#39446E", bevel=0.05, glow=1.5 if on else 0)
+    B((90, 0.2, 80), (0, 30, 0), "#27488F", bevel=0.01, glow=0.55)
     B((2.0, 0.2, 2.0), (-4.2, 29.5, 21.5), "#FFE9C4", bevel=0.3, glow=2)
     for x, y in ((-1.8, -2.6), (1.8, 2.2), (-1.8, 7.0), (1.8, 12.0)):
         lamppost(x, y)

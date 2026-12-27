@@ -32,6 +32,9 @@ def mat(name, color, rough=0.6, glow=0.0):
     if glow:
         b.inputs["Emission Color"].default_value = rgb(color)
         b.inputs["Emission Strength"].default_value = glow
+        if name.startswith("memory"):
+            # pure emission keeps the orange saturated under bright light
+            b.inputs["Base Color"].default_value = (0.02, 0.01, 0.0, 1)
     _mats[key] = m
     return m
 
@@ -136,7 +139,7 @@ def face(head, w, d, h, skin, iris, brow_mat, expr, memories, lashes=False, tire
         box("plate", (0.03, 0.27, 0.27), (x, -d * 0.27, h * 0.66), dark, head, 0.03)
         for i in range(9):
             on = i < memories
-            m = mat("memory_on", "#FF7A12", 0.3, 2.2) if on else mat("memory_off", "#4A4550", 0.5)
+            m = mat("memory_on", "#FF6200", 0.3, 1.25) if on else mat("memory_off", "#4A4550", 0.5)
             o = box("memory", (0.035, 0.06, 0.06), (x + s * 0.012, -d * 0.27 + (i % 3 - 1) * 0.08, h * 0.66 + (1 - i // 3) * 0.08),
                     m, head, 0.012)
             o["i"] = i
@@ -159,7 +162,7 @@ def show_face(head, expr, blink=False):
 
 
 def set_memories(head, n):
-    on, off = mat("memory_on", "#FF7A12", 0.3, 2.2), mat("memory_off", "#4A4550", 0.5)
+    on, off = mat("memory_on", "#FF6200", 0.3, 1.25), mat("memory_off", "#4A4550", 0.5)
     for o in head.children_recursive:
         if "i" in o:
             o.data.materials[0] = on if o["i"] < n else off

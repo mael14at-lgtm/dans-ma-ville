@@ -228,7 +228,8 @@ def cles():
     def up(t, k):
         rest(m, t)
         m["head"].rotation_euler.z = 0.75 * math.sin((t - s) * 2.6)
-        m["arm_r"].rotation_euler = (-2.5, 0.25, 0)
+        m["arm_r"].rotation_euler = (-0.5, 0.35, 0)
+        m["arm_l"].rotation_euler = (-0.5, -0.35, 0)
         p["cles"].rotation_euler.x = 0.18 * math.sin(t * 7)
         C.set_memories(m["head"], 6 if t < s + 1.1 else 5)
         face(m, "absent", t, 1)
@@ -296,7 +297,7 @@ def yeux():
     S.cuisine(0.35)
     cuisine_light()
     m = C.maman((-0.1, -0.9, 0), 0.35, ("tendre", "surpris", "absent"), 5)
-    blue = C.box("souvenir_bleu", (0.17,) * 3, (0, 0, 0), C.mat("memory_blue", "#3FA2FF", 0.3, 2.6), bevel=0.03)
+    blue = C.box("souvenir_bleu", (0.17,) * 3, (0, 0, 0), C.mat("memory_blue", "#1E86FF", 0.3, 1.6), bevel=0.03)
     cam = Cam((0.6, -4.1, 2.5), (0, -0.9, 2.2), (0.75, -3.3, 2.6), (0.05, -0.9, 2.35))
     s, u = T.AT["c9"][0] + 0.9, T.AT["c10"][0] + 0.35
 
@@ -306,7 +307,7 @@ def yeux():
         C.show_face(m["head"], "surpris" if lip else "tendre" if t < u else "absent", blinking(t, 1.2))
         m["head"].rotation_euler.z = -0.95 * ramp(t, u - 0.5, u)
         C.set_memories(m["head"], 5 if t < u else 4)
-        leave(blue, t, u, (0.42, -1.2, 2.45), (0.2, -0.25, 0.9), 2.2)
+        leave(blue, t, u, (0.42, -1.25, 2.4), (0.12, -0.2, 0.42), 2.4)
         cam.at(t, ease(k))
     return up
 
@@ -338,7 +339,7 @@ def carnet():
     chambre_light()
     cu = bpy.data.curves.new("titre", "FONT")
     cu.body = "Mes\nmensonges"
-    cu.size, cu.align_x, cu.align_y, cu.extrude = 0.045, "CENTER", "CENTER", 0.001
+    cu.size, cu.align_x, cu.align_y, cu.extrude = 0.035, "CENTER", "CENTER", 0.001
     cu.materials.append(C.mat("encre", "#2A1B1A", 0.8))
     tx = add("titre", cu)
     tx.parent = p["carnet"]
@@ -416,7 +417,7 @@ def lit():
         for j in range(6):
             S.B((0.41, 0.41, 0.95), (1.3 - 0.8 + i * 0.4, 0.95 - j * 0.4, 0.8), r.choice(cs), parent=q, bevel=0.09)
     fill((0.4, -1.5, 4.0), (1.3, 1.4, 1.3), 1.5, 70, "#FFDDB0")
-    cam = Cam((0.9, -1.5, 4.1), (1.25, 1.15, 1.2), (1.0, -0.9, 3.9), (1.25, 1.25, 1.2), 36)
+    cam = Cam((1.3, 0.45, 4.3), (1.3, 1.3, 1.2), (1.3, 0.75, 3.95), (1.3, 1.45, 1.2), 34)
 
     def up(t, k):
         q.scale = (1, 1, 1 + 0.012 * math.sin(t * 2.2))
@@ -436,6 +437,8 @@ def manteau():
     S.B((0.4, 0.85, 0.6), (-2.2, 0.55, 0), "#7A4A2C", bevel=0.07)
     S.B((0.42, 0.07, 0.62), (-2.19, 0.35, 0), "#4B2C1A", bevel=0.02)
     S.B((0.42, 0.07, 0.62), (-2.19, 0.78, 0), "#4B2C1A", bevel=0.02)
+    for o in p["chaise_maman"].children:
+        o.hide_render = True
     cam = Cam((0.9, -1.4, 2.2), (-2.3, 0.5, 1.7), (0.3, -0.9, 2.2), (-2.3, 0.52, 1.75), 40)
 
     def up(t, k):
@@ -502,7 +505,7 @@ def inconnu():
         m["head"].rotation_euler.z = -0.75 + 0.65 * ramp(t, u + 0.35, u + 0.8)
         m["head"].rotation_euler.x = 0.1
         C.set_memories(m["head"], 1 if t < u else 0)
-        leave(c, t, u, (0.4, -1.25, 2.4), (0.15, -0.2, 0.9), 1.6)
+        leave(c, t, u, (0.4, -1.25, 2.4), (0.12, -0.2, 0.42), 1.7)
         face(m, "absent", t, 0.9, ("c20",))
         cam.at(t, ease(k))
     return up
@@ -513,7 +516,7 @@ def verite():
     cuisine_light(1)
     b = C.noe((0.3, -0.9, 0), -0.3, ("triste",), 9)
     fill((-1.8, -4, 3), (0.3, -0.9, 1.7), 1.5, 45, "#FFE6C8")
-    cam = Cam((-0.3, -5.0, 1.8), (0.3, -0.9, 1.65), (0.0, -3.0, 1.75), (0.3, -0.9, 1.75))
+    cam = Cam((-0.3, -5.0, 1.8), (0.3, -0.9, 1.65), (0.0, -3.7, 1.75), (0.3, -0.9, 1.72))
 
     def up(t, k):
         rest(b, t)
@@ -537,7 +540,7 @@ def mensonge():
         b["head"].rotation_euler.x = 0.2 - 0.32 * ramp(t, s - 0.5, s)
         b["arm_l"].rotation_euler.x = -1.3 * ramp(t, s + 0.6, s + 1.1)
         C.set_memories(b["head"], 9 if t < u else 8)
-        leave(c, t, u, (-0.42, -1.25, 1.95), (-0.15, -0.2, 0.75), 1.5)
+        leave(c, t, u, (-0.42, -1.25, 1.95), (-0.1, -0.2, 0.45), 1.5)
         face(b, "triste" if t < s else "tendre", t, 0.5, ("c23",))
         cam.at(t, ease(k))
     return up
@@ -578,7 +581,8 @@ def fin():
     ambient("#6C8CD0", 0.9)
     b = C.noe((0, -3.4, 0), math.pi, ("triste",), 7)
     c = S.souvenir((0, 0, 0), 0.16, 12)
-    cam = Cam((0, -7.4, 1.9), (0, 0, 2.4), (0, -9.6, 3.2), (0, 6, 6.6), 38, 8)
+    cam = Cam((0, -8.2, 1.9), (0, 0, 2.3), (0, -10.6, 2.3), (0, 0, 3.75), 38, 8)
+    fill((2, -8, 3.5), (0, -3.4, 1.4), 2, 90, "#FFC890")
     base = [(o, o.location.copy()) for o in d["souvenirs"]]
     s, e = T.AT["c26"]
 

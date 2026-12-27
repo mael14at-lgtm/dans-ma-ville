@@ -21,12 +21,20 @@ jobs:
         with: { python-version: "3.13" }
       - name: Install Blender module
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libice6 libegl1 > /dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libice6 libegl1 ffmpeg > /dev/null
           pip install -q bpy==5.3.1 --extra-index-url https://download.blender.org/pypi/
       - name: Render
         env:
           ARGS: ${{ inputs.args }}
         run: python blender/anim.py --out out --chunk ${{ matrix.chunk }} --chunks 20 $ARGS 2>&1 | grep -E "SHOT|FRAME|DONE|Error|Traceback|line"; test -n "$(ls out)"
+      - name: Encode the chunk
+        if: ${{ !contains(inputs.args, '--stills') }}
+        run: |
+          cd out
+          F=$(ls *.png | head -1); N=$(ls *.png | wc -l)
+          ffmpeg -v error -framerate 30 -start_number $((10#${F%.png})) -i %05d.png -c:v libx264 -preset slow -crf 10 -pix_fmt yuv420p "$(printf 'part%02d.mp4' ${{ matrix.chunk }})"
+          test "$(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 part*.mp4)" = "$N"
+          rm *.png
       - uses: actions/upload-artifact@v4
         if: always()
         with:
